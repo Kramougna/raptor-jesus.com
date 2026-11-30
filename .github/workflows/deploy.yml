@@ -1,0 +1,55 @@
+name: Deploy Raptor Jesus hub
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - index.html
+      - style.css
+      - suite-theme.css
+      - theme.js
+      - assets/**
+      - .github/workflows/deploy.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-raptor-jesus-hub
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Publish static hub to the VPS
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+
+      - name: Package the static site
+        run: tar -C "$GITHUB_WORKSPACE" -czf "$RUNNER_TEMP/raptor-hub.tar.gz" index.html style.css suite-theme.css theme.js assets
+
+      - name: Configure SSH with a pinned VPS host key
+        env:
+          RAPTOR_DEPLOY_SSH_KEY: ${{ secrets.RAPTOR_DEPLOY_SSH_KEY }}
+        run: |
+          test -n "$RAPTOR_DEPLOY_SSH_KEY" || { echo "Missing RAPTOR_DEPLOY_SSH_KEY repository secret" >&2; exit 1; }
+          install -m 700 -d "$HOME/.ssh"
+          printf '%s\n' "$RAPTOR_DEPLOY_SSH_KEY" > "$HOME/.ssh/id_ed25519"
+          chmod 600 "$HOME/.ssh/id_ed25519"
+          ssh-keygen -y -f "$HOME/.ssh/id_ed25519" >/dev/null
+          printf '%s\n' '51.178.182.135 ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILW4rFXmHC/dXqFacuC5kUqW8vPOsDoc28hqrw5IMznc' > "$HOME/.ssh/known_hosts"
+          chmod 600 "$HOME/.ssh/known_hosts"
+
+      - name: Deploy through the restricted account command
+        run: |
+          ssh -i "$HOME/.ssh/id_ed25519" \
+            -o IdentitiesOnly=yes \
+            -o BatchMode=yes \
+            -o StrictHostKeyChecking=yes \
+            -o UserKnownHostsFile="$HOME/.ssh/known_hosts" \
+            -o ConnectTimeout=15 \
+            raptor-deploy@51.178.182.135 \
+            "deploy $GITHUB_SHA" \
+            < "$RUNNER_TEMP/raptor-hub.tar.gz"
