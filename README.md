@@ -1,14 +1,16 @@
 # Raptor Jesus
 
-Mon espace personnel et le hub de mes mini-apps, expériences et projets développés pour le plaisir.
+Mon espace personnel et le hub de mes projets, jeux et expérimentations web.
 
 En ligne : https://raptor-jesus.com
 
-## Mini-apps
+## Apps
 
-- [Les petits explorateurs](https://geo.raptor-jesus.com) : jeu éducatif de géographie française. Son code est géré dans un dépôt séparé.
+- [Fithal](https://fithal.raptor-jesus.com/) : plateforme unique de révision, avec des jeux, des parcours personnels et Munky comme compagnon.
+- [Warhammer Survivor](https://warhammer-survivor-tips.raptor-jesus.com/) : guides de progression, builds, évolutions et conseils pour les personnages et les boss.
+- [Les petits explorateurs](https://geo.raptor-jesus.com) : jeu éducatif de géographie française.
 
-Chaque mini-app peut disposer de son propre sous-domaine. Ce dépôt contient uniquement le hub personnel, distinct du site professionnel Ayr.dev.
+Chaque app peut disposer de son propre sous-domaine et de son dépôt. Ce dépôt contient uniquement le hub personnel, distinct du site professionnel Ayr.dev.
 
 ## Lancement local
 
@@ -23,5 +25,3 @@ Ouvrir http://localhost:5175.
 ## Publication
 
 Publier `index.html` sur un serveur web statique. La version en ligne est servie par Caddy sur le VPS. Les clés et configurations du serveur ne sont pas stockées dans ce dépôt.
-
-L'ancien projet Nuxt a été remplacé par ce hub. Son historique reste accessible dans Git.
