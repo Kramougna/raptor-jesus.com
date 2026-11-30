@@ -3,13 +3,6 @@ name: Deploy Raptor Jesus hub
 on:
   push:
     branches: [main]
-    paths:
-      - index.html
-      - style.css
-      - suite-theme.css
-      - theme.js
-      - assets/**
-      - .github/workflows/deploy.yml
   workflow_dispatch:
 
 permissions:
@@ -21,11 +14,15 @@ concurrency:
 
 jobs:
   deploy:
+    if: github.ref == 'refs/heads/main'
     name: Publish static hub to the VPS
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - name: Check out main
         uses: actions/checkout@v4
+        with:
+          persist-credentials: false
 
       - name: Package the static site
         run: tar -C "$GITHUB_WORKSPACE" -czf "$RUNNER_TEMP/raptor-hub.tar.gz" index.html style.css suite-theme.css theme.js assets
