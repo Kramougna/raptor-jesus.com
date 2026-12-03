@@ -1,3 +1,11 @@
+# Identité active — Munky droïde
+
+Depuis le 3 décembre 2026, la carte Fithal utilise le robot violet issu de la planche validée Munky / Fithal, avec son logo. Coque graphite, œil cyan, plaque violette. Les copies géographie, mathématiques et histoire reprennent les trois variantes fournies. Les anciennes images animales sont conservées dans docs/archives/munky-animal, hors des ressources publiées. Les autres projets du hub gardent leur identité.
+
+---
+
+## Ancienne charte, conservée pour référence
+
 # Identité de la suite de révision
 
 Choix validés le 30 octobre 2026. Nom de la suite et de la mascotte encore à choisir.
