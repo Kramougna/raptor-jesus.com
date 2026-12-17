@@ -111,3 +111,6 @@ header{background:var(--suite-surface);border-color:var(--suite-line);color:var(
 .fithal .fithal-symbol{opacity:.3;line-height:1}
 .fithal .fithal-symbol img{width:64px;height:64px;transform:none;filter:none}
 [data-theme=dark] .fithal .project-logo,[data-theme=dark] .fithal .fithal-symbol img{filter:brightness(1.7) saturate(.8)}
+
+[data-theme=dark] .print-school .badge,[data-theme=dark] .print-school .app-link{color:#c0ed73}
+[data-theme=dark] .human-dev .badge,[data-theme=dark] .human-dev .app-link{color:#c8b9ff}
