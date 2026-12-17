@@ -7,7 +7,7 @@ En ligne : https://raptor-jesus.com
 ## Apps
 
 - [Print School](https://raptor-jesus.com/print-school/) : fiches de diagnostic et parcours d’impression 3D, avec carnet personnel.
-- [Human Dev](https://raptor-jesus.com/human-dev/) : académie frontend, passerelles et préparation aux entretiens ; accès protégé.
+- [Human Dev](https://raptor-jesus.com/human-dev/) : académie frontend, passerelles et préparation aux entretiens.
 
 - [Fithal](https://fithal.raptor-jesus.com/) : plateforme unique de révision, avec des jeux, des parcours personnels et Munky comme compagnon.
 - [Warhammer Survivor](https://warhammer-survivor-tips.raptor-jesus.com/) : guides de progression, builds, évolutions et conseils pour les personnages et les boss.
